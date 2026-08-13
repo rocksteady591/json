@@ -21,7 +21,6 @@ namespace json {
 
     class Node {
     public:
-        // Явная инициализация для подавления maybe-uninitialized
         Node() : value_(nullptr) {}
         
         explicit Node(NodeValue value) : value_(std::move(value)) {}
@@ -49,12 +48,10 @@ namespace json {
         bool IsArray() const;
         bool IsMap() const;
 
-        // Возврат по ссылке — критически важно для исправления ошибки компиляции
         const NodeValue& GetValue() const {
             return value_;
         }
 
-        // Операторы сравнения для C++17
         bool operator==(const Node& other) const {
             return value_ == other.value_;
         }
@@ -116,7 +113,6 @@ namespace json {
         explicit Document(Node root);
         const Node& GetRoot() const;
 
-        // Добавьте эти строки:
         bool operator==(const Document& other) const {
             return root_ == other.root_;
         }
